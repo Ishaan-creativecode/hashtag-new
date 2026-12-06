@@ -1,0 +1,192 @@
+<!-- ... existing code ... -->
+      <!-- Retro Navigation Controls -->
+      <div class="flex items-center gap-2.5 self-start md:self-end">
+        <button id="prevBtn" class="retro-btn bg-[#f8f6ee] text-black font-pixel text-xs px-3.5 py-2.5 rounded-lg cursor-pointer" aria-label="Previous Image">
+          &lt; PREV
+        </button>
+
+        <button id="nextBtn" class="retro-btn bg-[#d4ff00] text-black font-pixel text-xs px-3.5 py-2.5 rounded-lg cursor-pointer" aria-label="Next Image">
+          NEXT &gt;
+        </button>
+      </div>
+    </div>
+
+    <!-- Outer Retro OS Window Frame -->
+<!-- ... existing code ... -->
+        <!-- Live File Status -->
+        <div class="flex items-center gap-2.5 w-full sm:w-auto justify-between sm:justify-start">
+          <span class="font-pixel text-[10px] sm:text-[11px] text-[#d4ff00]" id="statusFilename">
+            VIEWING: IMG_01.JPG
+          </span>
+          <span class="font-pixel text-[10px] bg-[#2a124a] text-[#00e5ff] px-2 py-1 rounded border border-black" id="statusCounter">
+            1 / 8
+          </span>
+        </div>
+
+        <!-- Segmented Pixel Progress Bar -->
+<!-- ... existing code ... -->
+      {
+        filename: 'IMG_07.JPG',
+        tag: 'DEMO_DAY',
+        caption: 'Final Pitch & Winning Team Showcase',
+        accent: '#d4ff00',
+        imageUrl: 'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        filename: 'IMG_08.JPG',
+        tag: 'RETRO_NIGHT',
+        caption: 'Community Gaming & Networking Mixer',
+        accent: '#ff3399',
+        imageUrl: 'https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=900&q=80'
+      }
+    ];
+
+    // Generate vibrant retro SVG fallback artwork if an external image fails offline
+<!-- ... existing code ... -->
+    const statusFilename = document.getElementById('statusFilename');
+    const statusCounter = document.getElementById('statusCounter');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+
+    let activeIndex = 0;
+    let autoplayTimer = null;
+    let isAutoplayStopped = false;
+    const totalSubSegments = 24; // 3 glowing pixel blocks per photo for authentic XP feel
+
+    // Permanently stop auto-play once the user takes manual control
+    function stopAutoplay() {
+      if (autoplayTimer) {
+        clearInterval(autoplayTimer);
+        autoplayTimer = null;
+      }
+      isAutoplayStopped = true;
+    }
+
+    // Start default auto-play on load (advances every 2.8 seconds)
+    function startAutoplay() {
+      if (isAutoplayStopped || autoplayTimer) return;
+      autoplayTimer = setInterval(() => {
+        const nextIdx = (activeIndex + 1) % galleryItems.length;
+        scrollToCard(nextIdx);
+      }, 2800);
+    }
+
+    // 1. Build Window Cards & XP Progress Segments
+<!-- ... existing code ... -->
+        // Clicking an inactive side card smoothly snaps it to the center and stops auto-play
+        card.addEventListener('click', () => {
+          stopAutoplay();
+          if (activeIndex !== index) {
+            scrollToCard(index);
+          }
+        });
+
+        track.appendChild(card);
+      });
+
+      // Build Segmented XP-Style Progress Bar (24 glowing neon pixel blocks)
+      const palette = [
+        { color: '#d4ff00', glow: 'rgba(212, 255, 0, 0.65)' },
+        { color: '#ff3399', glow: 'rgba(255, 51, 153, 0.65)' },
+        { color: '#00e5ff', glow: 'rgba(0, 229, 255, 0.65)' }
+      ];
+
+      for (let i = 0; i < totalSubSegments; i++) {
+        const seg = document.createElement('button');
+        seg.type = 'button';
+        seg.className = 'xp-segment cursor-pointer';
+        const swatch = palette[Math.floor((i / totalSubSegments) * palette.length)];
+        seg.style.setProperty('--seg-color', swatch.color);
+        seg.style.setProperty('--seg-glow', swatch.glow);
+
+        const targetSlide = Math.floor((i / totalSubSegments) * galleryItems.length);
+        seg.title = `Jump to ${galleryItems[targetSlide].filename}`;
+        seg.addEventListener('click', () => {
+          stopAutoplay();
+          scrollToCard(targetSlide);
+        });
+
+        xpBar.appendChild(seg);
+      }
+// ... existing code ...
+    // Mouse Drag-to-Scroll & Touch/Wheel Manual Interaction Support
+    let isDown = false;
+    let startX = 0;
+    let scrollStart = 0;
+
+    track.addEventListener('mousedown', (e) => {
+      stopAutoplay();
+      isDown = true;
+      track.classList.add('is-dragging');
+      startX = e.pageX - track.offsetLeft;
+      scrollStart = track.scrollLeft;
+    });
+
+    track.addEventListener('touchstart', () => {
+      stopAutoplay();
+    }, { passive: true });
+
+    track.addEventListener('wheel', () => {
+      stopAutoplay();
+    }, { passive: true });
+
+    window.addEventListener('mouseup', () => {
+      if (!isDown) return;
+      isDown = false;
+      track.classList.remove('is-dragging');
+      // Snap cleanly to nearest card after drag release
+      scrollToCard(activeIndex);
+    });
+
+    track.addEventListener('mousemove', (e) => {
+      if (!isDown) return;
+      e.preventDefault();
+      const x = e.pageX - track.offsetLeft;
+      const walk = (x - startX) * 1.4;
+      track.scrollLeft = scrollStart - walk;
+    });
+
+    // Prev / Next Buttons — permanently stop auto-play on manual click
+    prevBtn.addEventListener('click', () => {
+      stopAutoplay();
+      const nextIdx = activeIndex > 0 ? activeIndex - 1 : galleryItems.length - 1;
+      scrollToCard(nextIdx);
+    });
+
+    nextBtn.addEventListener('click', () => {
+      stopAutoplay();
+      const nextIdx = activeIndex < galleryItems.length - 1 ? activeIndex + 1 : 0;
+      scrollToCard(nextIdx);
+    });
+
+    // Keyboard Arrow Navigation — permanently stop auto-play on manual keypress
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') {
+        stopAutoplay();
+        const nextIdx = activeIndex < galleryItems.length - 1 ? activeIndex + 1 : 0;
+        scrollToCard(nextIdx);
+      } else if (e.key === 'ArrowLeft') {
+        stopAutoplay();
+        const nextIdx = activeIndex > 0 ? activeIndex - 1 : galleryItems.length - 1;
+        scrollToCard(nextIdx);
+      }
+    });
+
+    // Live Retro Taskbar Clock
+    function updateClock() {
+      const now = new Date();
+      document.getElementById('clockDisplay').textContent = now.toLocaleTimeString([], {
+        hour: '2-digit',
+        minute: '2-digit'
+      });
+    }
+
+    window.addEventListener('load', () => {
+      initGallery();
+      startAutoplay();
+      updateClock();
+      setInterval(updateClock, 30000);
+    });
+  </script>
+</body>
+</html>

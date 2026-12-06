@@ -1,0 +1,637 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ══════════════════════════════════════════════════════════════
+   HASHTAG — Windows XP / Retro'98 User-Friendly System
+   Palette:
+     Purple:   #6D28D9 / #160A2E / #211145
+     Yellow:   #E5FF00 / #FACC15
+     White:    #FFFFFF / #FAF7EE (Retro Cream)
+     XP Chrome:#ECE9D8 / #0054E3
+     Pop Pink: #FF2E93
+     Cyan:     #06B6D4
+   ══════════════════════════════════════════════════════════════ */
+
+:root {
+  --bg-base:          #160a2e;
+  --bg-container:     #211145;
+  --bg-container-hi:  #2d175e;
+  --bg-container-top: #3b1f7a;
+  --bg-bright:        #4c2899;
+
+  --primary:          #e5ff00;
+  --primary-glow:     rgba(229, 255, 0, 0.32);
+  --primary-dim:      #facc15;
+  --secondary:        #a855f7;
+  --secondary-glow:   rgba(168, 85, 247, 0.28);
+  --tertiary:         #06b6d4;
+  --tertiary-glow:    rgba(6, 182, 212, 0.24);
+  --accent-cyan:      #06b6d4;
+  --accent-cyan-glow: rgba(6, 182, 212, 0.45);
+  --xp-pink:          #ff2e93;
+  --xp-blue:          #0054e3;
+  --xp-silver:        #ece9d8;
+  --xp-cream:         #faf7ee;
+  --xp-ink:           #111111;
+
+  --text-primary:     #ffffff;
+  --text-muted:       #e2d9f3;
+  --text-faint:       #b4a2d8;
+  --outline:          #7c3aed;
+  --outline-var:      #4c1d95;
+
+  --ease-expo:        cubic-bezier(0.16, 1, 0.3, 1);
+  --scroll-y:         0;
+}
+
+/* ── Base Reset (Always use default native Windows cursor) ───── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  touch-action: manipulation;
+}
+
+html, body {
+  overflow-x: hidden;
+}
+
+body {
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  font-family: 'Plus Jakarta Sans', 'Space Grotesk', sans-serif;
+  width: 100%;
+  min-height: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* ── GPU Acceleration Utility ────────────────────────────────── */
+.gpu-accel {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  perspective: 1000px;
+  will-change: transform, opacity, filter;
+}
+
+/* ── Typography (Clean, Balanced & Readable) ─────────────────── */
+h1 { font-size: clamp(2.1rem, 7vw, 5rem); }
+h2 { font-size: clamp(1.8rem, 5vw, 3.5rem); }
+h3 { font-size: clamp(1.3rem, 3.2vw, 2rem); }
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+
+.font-cartoon     { font-family: 'Rubik', 'Fredoka', sans-serif; }
+.font-display     { font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif; }
+.font-pixel       { font-family: 'Silkscreen', 'Space Grotesk', monospace; }
+.font-retro       { font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif; }
+.font-body        { font-family: 'Plus Jakarta Sans', 'Space Grotesk', sans-serif; }
+.font-label       { font-family: 'Space Grotesk', sans-serif; letter-spacing: 0.05em; }
+.font-mono-custom { font-family: 'JetBrains Mono', monospace; }
+
+/* ── Hero 3D Stacked Headline Stroke ─────────────────────────── */
+.hero-stroke-purple {
+  color: #8b5cf6;
+  -webkit-text-stroke: 7px #111111;
+  paint-order: stroke fill;
+  text-shadow: 6px 7px 0px #111111;
+}
+
+.hero-stroke-pink {
+  color: #ff2e93;
+  -webkit-text-stroke: 7px #111111;
+  paint-order: stroke fill;
+  text-shadow: 6px 7px 0px #111111;
+}
+
+@media (max-width: 640px) {
+  .hero-stroke-purple,
+  .hero-stroke-pink {
+    -webkit-text-stroke: 4px #111111;
+    text-shadow: 4px 4px 0px #111111;
+  }
+}
+
+/* ── Gradient & Highlight Text ───────────────────────────────── */
+.text-gradient {
+  background: linear-gradient(135deg, #e5ff00 0%, #facc15 50%, #ffffff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-gradient-premium {
+  background: linear-gradient(90deg, #e5ff00, #ffffff, #facc15, #ff2e93, #e5ff00);
+  background-size: 300% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shine 8s linear infinite;
+}
+
+.text-gradient-green {
+  background: linear-gradient(135deg, #e5ff00 0%, #a3e635 60%, #ffffff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-gradient-violet {
+  background: linear-gradient(135deg, #e5ff00 0%, #c084fc 55%, #ffffff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-gradient-gold {
+  background: linear-gradient(135deg, #e5ff00, #facc15);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+@keyframes shine {
+  to { background-position: 200% center; }
+}
+
+/* ── Entrance Safety ─────────────────────────────────────────── */
+.reveal-hidden {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.45s ease;
+}
+
+.reveal-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   WINDOWS XP / RETRO 98 UI PRIMITIVES
+   ══════════════════════════════════════════════════════════════ */
+.xp-window {
+  background: var(--xp-cream);
+  color: #111111;
+  border: 3px solid #111111;
+  box-shadow: 6px 6px 0px #111111;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.xp-window-dark {
+  background: #1d0e3c;
+  color: #ffffff;
+  border: 2px solid #e5ff00;
+  box-shadow: 6px 6px 0px #000000;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.xp-titlebar {
+  background: linear-gradient(90deg, #0054e3 0%, #4f46e5 55%, #7c3aed 100%);
+  color: #ffffff;
+  border-bottom: 2px solid #111111;
+  padding: 6px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  user-select: none;
+}
+
+.xp-titlebar-yellow {
+  background: linear-gradient(90deg, #e5ff00 0%, #facc15 70%, #fb923c 100%);
+  color: #111111;
+  border-bottom: 2px solid #111111;
+  padding: 6px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  user-select: none;
+}
+
+.xp-win-ctrl {
+  width: 20px;
+  height: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #ece9d8;
+  color: #111111;
+  border: 1.5px solid #111111;
+  box-shadow: inset 1px 1px 0 #ffffff, inset -1px -1px 0 #808080;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1;
+  transition: transform 0.1s ease, background-color 0.15s ease;
+}
+
+.xp-win-ctrl:hover {
+  background: #ffffff;
+}
+
+.xp-win-ctrl-close {
+  background: #ef4444;
+  color: #ffffff;
+  box-shadow: inset 1px 1px 0 #fca5a5, inset -1px -1px 0 #991b1b;
+}
+
+.xp-win-ctrl-close:hover {
+  background: #dc2626;
+}
+
+.xp-bevel-btn {
+  background: #ece9d8;
+  color: #111111;
+  border: 2px solid #111111;
+  box-shadow: inset 2px 2px 0 #ffffff, inset -2px -2px 0 #9ca3af, 3px 3px 0 #111111;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  border-radius: 6px;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease;
+}
+
+.xp-bevel-btn:hover {
+  background: #ffffff;
+  transform: translate(-1px, -1px);
+  box-shadow: inset 2px 2px 0 #ffffff, inset -2px -2px 0 #9ca3af, 4px 4px 0 #111111;
+}
+
+.xp-bevel-btn:active {
+  transform: translate(2px, 2px) !important;
+  box-shadow: inset 2px 2px 0 #9ca3af, 1px 1px 0 #111111 !important;
+}
+
+.halftone-dots {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.16) 1.5px, transparent 1.5px);
+  background-size: 14px 14px;
+}
+
+.halftone-dots-dark {
+  background-image: radial-gradient(rgba(17, 17, 17, 0.08) 1.5px, transparent 1.5px);
+  background-size: 12px 12px;
+}
+
+.pixel-grid-pattern {
+  background-image:
+    linear-gradient(rgba(229, 255, 0, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(229, 255, 0, 0.06) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* ── Glass / Surface Cards ───────────────────────────────────── */
+.glass {
+  background: rgba(33, 17, 69, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 2px solid #7c3aed;
+  box-shadow: 5px 5px 0px #111111;
+}
+
+.surface-card {
+  background: var(--bg-container);
+  border: 2px solid #7c3aed;
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+  box-shadow: 4px 4px 0px #111111;
+  contain: layout style;
+}
+
+/* ── Section Spacing (Tight, minimal empty space) ─────────────── */
+.section    { padding: 48px 0; position: relative; }
+.section-sm { padding: 32px 0; position: relative; }
+
+@media (max-width: 640px) {
+  .section    { padding: 34px 0; }
+  .section-sm { padding: 24px 0; }
+}
+
+/* ── Retro XP Scrollbar ──────────────────────────────────────── */
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: #1a0b38; border-left: 2px solid #111111; }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #e5ff00, #a855f7);
+  border: 2px solid #111111;
+}
+
+/* ── Scroll Progress Bar ─────────────────────────────────────── */
+#scroll-progress {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #e5ff00, #ff2e93, #a855f7);
+  transform-origin: 0%;
+  z-index: 99999;
+  box-shadow: 0 0 12px rgba(229, 255, 0, 0.6);
+}
+
+/* ── Selection ───────────────────────────────────────────────── */
+::selection {
+  background: #e5ff00;
+  color: #111111;
+}
+
+/* ── Hero Heading & Stat Number ──────────────────────────────── */
+.hero-heading {
+  font-family: 'Fredoka', 'Space Grotesk', sans-serif;
+  font-size: clamp(2.1rem, 7.5vw, 4.75rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  word-break: break-word;
+}
+
+.stat-number {
+  font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(2.6rem, 5.2vw, 4rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+/* ── Pill / Retro Tag ────────────────────────────────────────── */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 14px;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: #2d175e;
+  border: 2px solid #111111;
+  box-shadow: 3px 3px 0px #111111;
+  color: #ffffff;
+}
+
+.pill-cyan   { background: #06b6d4; color: #111111; border-color: #111111; }
+.pill-green  { background: #e5ff00; color: #111111; border-color: #111111; }
+.pill-violet { background: #7c3aed; color: #ffffff; border-color: #111111; }
+
+.pill-live {
+  background: #e5ff00;
+  border: 2px solid #111111;
+  color: #111111;
+  box-shadow: 3px 3px 0px #111111;
+  animation: pulseGlow 2s ease-in-out infinite;
+}
+
+/* ── Tactile Retro XP Buttons ────────────────────────────────── */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 26px;
+  background: #e5ff00;
+  color: #111111;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 0.875rem;
+  letter-spacing: 0.02em;
+  border-radius: 10px;
+  border: 2px solid #111111;
+  box-shadow: 4px 4px 0px #111111;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.2s ease;
+  min-height: 44px;
+}
+
+.btn-primary:hover {
+  background: #ffffff;
+  color: #111111;
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px #111111;
+}
+
+.btn-primary:active {
+  transform: translate(2px, 2px) !important;
+  box-shadow: 1px 1px 0px #111111 !important;
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 26px;
+  background: #6d28d9;
+  color: #ffffff;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 0.875rem;
+  letter-spacing: 0.02em;
+  border-radius: 10px;
+  border: 2px solid #111111;
+  box-shadow: 4px 4px 0px #111111;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.2s ease, color 0.2s ease;
+  min-height: 44px;
+}
+
+.btn-ghost:hover {
+  background: #ffffff;
+  color: #4c1d95;
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px #111111;
+}
+
+.btn-ghost:active {
+  transform: translate(2px, 2px) !important;
+  box-shadow: 1px 1px 0px #111111 !important;
+}
+
+/* ── Marquee ─────────────────────────────────────────────────── */
+.marquee-track {
+  display: flex;
+  white-space: nowrap;
+  width: max-content;
+  transform: translateZ(0);
+  will-change: transform;
+}
+
+@keyframes marquee {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes marqueeReverse {
+  0%   { transform: translateX(-50%); }
+  100% { transform: translateX(0); }
+}
+
+.animate-marquee         { animation: marquee 32s linear infinite; }
+.animate-marquee-reverse { animation: marqueeReverse 38s linear infinite; }
+
+/* ── Keyframes ───────────────────────────────────────────────── */
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 3px 3px 0px #111111, 0 0 8px rgba(229, 255, 0, 0.3); }
+  50%       { box-shadow: 3px 3px 0px #111111, 0 0 20px rgba(229, 255, 0, 0.65); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-10px); }
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-14px); }
+}
+
+@keyframes bounceArrow {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(6px); }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes countdownPulse {
+  0%   { transform: scale(1); }
+  30%  { transform: scale(1.12); color: #e5ff00; }
+  100% { transform: scale(1); }
+}
+
+.countdown-digit { display: inline-block; }
+.countdown-pulse { animation: countdownPulse 0.4s ease; }
+
+/* ── Footer Display Text Reveal ──────────────────────────────── */
+.footer-display-text {
+  font-family: 'Fredoka', 'Space Grotesk', sans-serif;
+  font-size: clamp(2.5rem, 9vw, 6.5rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path 0.9s cubic-bezier(0.2, 0, 0, 1);
+  will-change: clip-path;
+}
+
+.footer-display-text.revealed {
+  clip-path: inset(0% 0 0 0);
+}
+
+/* ── Events Grid ─────────────────────────────────────────────── */
+.events-grid {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .events-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1280px) {
+  .events-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.75rem;
+  }
+}
+
+.team-spotlight-card {
+  position: relative;
+  overflow: visible;
+  --mouse-x: -999px;
+  --mouse-y: -999px;
+}
+
+/* ── Ripple Animation ────────────────────────────────────────── */
+@keyframes ripple {
+  0% { transform: translate(-50%, -50%) scale(0); opacity: 0.7; }
+  100% { transform: translate(-50%, -50%) scale(450); opacity: 0; }
+}
+.animate-ripple {
+  animation: ripple 0.7s cubic-bezier(0, 0, 0.2, 1) forwards;
+}
+
+/* ── Mobile & Reduced Motion ─────────────────────────────────── */
+main > *:last-child { margin-bottom: 0 !important; }
+img { max-width: 100%; height: auto; }
+section { padding-left: 1rem !important; padding-right: 1rem !important; }
+section.hero-section { padding-left: 0 !important; padding-right: 0 !important; }
+
+@media (min-width: 640px) {
+  section { padding-left: 1.5rem !important; padding-right: 1.5rem !important; }
+}
+
+@media (max-width: 768px) {
+  .section    { padding: 34px 0; }
+  .section-sm { padding: 24px 0; }
+
+  .text-4xl  { font-size: clamp(1.5rem, 7vw, 2.25rem) !important; }
+  .text-5xl  { font-size: clamp(1.75rem, 8vw, 3rem)   !important; }
+  .text-6xl  { font-size: clamp(2rem, 9vw, 3.75rem)   !important; }
+  .text-7xl  { font-size: clamp(2.1rem, 9.5vw, 4.25rem) !important; }
+  .text-8xl  { font-size: clamp(2.25rem, 10vw, 5rem)   !important; }
+
+  .grid.grid-cols-3 { grid-template-columns: repeat(1, 1fr); }
+  .grid.grid-cols-4 { grid-template-columns: repeat(2, 1fr); }
+
+  footer .grid { grid-template-columns: 1fr !important; gap: 2rem !important; }
+  footer .flex.justify-between { flex-direction: column; align-items: center; text-align: center; gap: 0.75rem; }
+  .footer-display-text { font-size: clamp(2rem, 12vw, 3.5rem) !important; }
+  .event-stats-grid { grid-template-columns: repeat(2, 1fr) !important; }
+  ::-webkit-scrollbar { width: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee, .animate-marquee-reverse {
+    animation-play-state: paused !important;
+  }
+  .reveal-hidden {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .footer-display-text {
+    clip-path: inset(0% 0 0 0) !important;
+    transition: none !important;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.form-scrollbar {
+  overscroll-behavior: contain;
+}
+.form-scrollbar::-webkit-scrollbar {
+  width: 6px !important;
+}
+.form-scrollbar::-webkit-scrollbar-track {
+  background: rgba(17, 17, 17, 0.1) !important;
+}
+.form-scrollbar::-webkit-scrollbar-thumb {
+  background: #6d28d9 !important;
+  border-radius: 2px !important;
+}
