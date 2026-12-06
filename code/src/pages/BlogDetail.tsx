@@ -165,6 +165,78 @@ export default function BlogDetail(): JSX.Element {
                   </p>
                 </div>
               )}
+
+              {blog.id === 'troubleshoot-at-microsoft-noida' && (
+                <div className="space-y-8">
+                  <p>
+                    What happens when student builders take their campus prototypes directly into an
+                    enterprise tech floor? At <strong>TroubleShoot Ideathon</strong>, Hashtag teams
+                    spent intense hours refining problem statements, architecture diagrams, and user
+                    flows before pitching live at <strong>Microsoft Office Noida</strong>.
+                  </p>
+                  <div className="p-6 bg-[#06b6d4] border-2 border-[#111111] shadow-pixel font-display font-bold text-xl text-[#111111]">
+                    "Pitching in front of industry engineers pushes you beyond slides — every assumption gets battle-tested in real time."
+                  </div>
+                  <p>
+                    Teams tackled challenges spanning AI accessibility, smart campus workflows, and
+                    sustainable developer tooling, receiving direct feedback from mentors on
+                    scalability, UX clarity, and product viability.
+                  </p>
+                </div>
+              )}
+
+              {blog.id === 'codetrek-and-relay-coding-recap' && (
+                <div className="space-y-8">
+                  <p>
+                    <strong>CodeTrek &amp; Relay Coding</strong> tested more than raw syntax speed —
+                    teammates had to read each other&apos;s logic mid-problem, hand off cleanly under
+                    strict countdowns, and debug edge cases without breaking stride.
+                  </p>
+                  <div className="p-6 bg-[#a3e635] border-2 border-[#111111] shadow-pixel font-display font-bold text-xl text-[#111111]">
+                    "Readable variable names stop being optional when your partner inherits your terminal after 5 minutes."
+                  </div>
+                  <p>
+                    From beginner-friendly warmups to knockout algorithmic rounds, the arena proved
+                    that collaborative problem-solving brings out sharper code than solo grinding.
+                  </p>
+                </div>
+              )}
+
+              {blog.id === 'designing-brands-and-bold-ideas' && (
+                <div className="space-y-8">
+                  <p>
+                    At Hashtag, visuals are never an afterthought. Through <strong>Brand Brawl</strong>{' '}
+                    and <strong>IdeaUtsav</strong>, student designers and product thinkers teamed up
+                    to craft complete brand identities, interfaces, and pitch stories under tight
+                    deadlines.
+                  </p>
+                  <div className="p-6 bg-[#c084fc] border-2 border-[#111111] shadow-pixel font-display font-bold text-xl text-[#111111]">
+                    "Great design turns a technical idea into something people instantly feel and remember."
+                  </div>
+                  <p>
+                    Participants experimented with typography, bold retro aesthetics, component systems,
+                    and live storytelling — proving how closely engineering and creative craft belong
+                    together.
+                  </p>
+                </div>
+              )}
+
+              {blog.id === 'behind-the-scenes-event-craft' && (
+                <div className="space-y-8">
+                  <p>
+                    Every workshop, coding sprint, or fest starts weeks earlier in late-night
+                    planning calls, sponsorship outreach, design reviews, and technical dry runs.
+                    Across 5 wings, <strong>24+ Hashtag crew members</strong> coordinate every detail.
+                  </p>
+                  <div className="p-6 bg-[#e5ff00] border-2 border-[#111111] shadow-pixel font-display font-bold text-xl text-[#111111]">
+                    "Organizing an event teaches project management, leadership, and crisis-solving faster than any lecture."
+                  </div>
+                  <p>
+                    Whether welcoming freshers at their very first hackathon or hosting partner
+                    sessions, the organizing crew builds the stage where campus ideas come alive.
+                  </p>
+                </div>
+              )}
             </article>
 
             <footer className="mt-14 pt-8 border-t-2 border-[#111111]/15 text-center">

@@ -9,6 +9,7 @@ import RetroXPHero from '../components/visuals/RetroXPHero'
 import InteractiveCard3D from '../components/ui/InteractiveCard3D'
 import { STATS, MARQUEE_EVENTS } from '../constants/data'
 import HorizontalGallery from '../components/ui/HorizontalGallery'
+import FaqSection from '../components/ui/FaqSection'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -361,6 +362,13 @@ export default function Home(): JSX.Element {
             { src: '/images/Events/photos/img7.png', alt: 'Event Moment 7' },
           ]}
         />
+      </RevealSection>
+
+      {/* ════════════════════════════════════════════════════════
+          QUICK INTEL & FAQs
+          ════════════════════════════════════════════════════ */}
+      <RevealSection revealed={revealed} delay={0.15}>
+        <FaqSection />
       </RevealSection>
     </div>
   )

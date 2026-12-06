@@ -93,6 +93,8 @@ export default function RetroXPHero({ revealed }: RetroXPHeroProps): JSX.Element
                 <span>Innovate</span>
                 <span className="text-[#ff2e93]">✦</span>
                 <span>Collaborate</span>
+                <span className="text-[#06b6d4]">✦</span>
+                <span>Organize</span>
               </p>
 
               {/* Clean White Description Block */}

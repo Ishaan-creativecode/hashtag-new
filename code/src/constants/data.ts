@@ -64,6 +64,8 @@ export interface Milestone {
   year: string
   title: string
   description: string
+  image: string
+  badge: string
 }
 
 // ── Team Data ──────────────────────────────────────────────────
@@ -554,24 +556,68 @@ export const BLOGS: Blog[] = [
   {
     id: 'defuse-or-die-the-ultimate-valorant-showdown',
     title: 'Defuse Or Die: The Ultimate Valorant Showdown',
-    excerpt: 'A competitive Valorant event hosted by Hashtag, showcasing team strategy, esports spirit, and campus gaming culture.',
+    excerpt: 'A competitive Valorant tournament hosted by Hashtag, showcasing team strategy, esports spirit, and campus gaming culture.',
     tag: 'Gaming',
     readTime: '6 min read',
-    accent: '#ff8b5a',
+    accent: '#ff2e93',
     date: 'March 2025',
     featured: true,
     coverImage: '/images/Blogs/valorant-showdown.jpg',
   },
   {
+    id: 'troubleshoot-at-microsoft-noida',
+    title: 'Pitching Live at Microsoft Noida: Inside TroubleShoot',
+    excerpt: 'From 3 AM wireframes to presenting live in front of industry mentors at Microsoft Office Noida — how our teams turned raw ideas into real prototypes.',
+    tag: 'Hackathon',
+    readTime: '7 min read',
+    accent: '#06b6d4',
+    date: 'February 2025',
+    featured: true,
+    coverImage: '/images/Events/posters/troubleshoot.jpg',
+  },
+  {
     id: 'welcome-to-hashtag',
-    title: 'Welcome To Hashtag',
-    excerpt: 'An introduction to Hashtag, its mission, culture, and student-led innovation at JIMS Greater Noida.',
+    title: 'Welcome To Hashtag: Since 2019',
+    excerpt: 'An inside look at Hashtag — our mission, retro-tech spirit, and student-led innovation culture at JIMS Greater Noida.',
     tag: 'Culture',
     readTime: '5 min read',
-    accent: '#6f82ff',
+    accent: '#e5ff00',
     date: '2024',
     featured: false,
     coverImage: '/images/Blogs/welcome-to-hashtag.png',
+  },
+  {
+    id: 'codetrek-and-relay-coding-recap',
+    title: 'CodeTrek & Relay Coding: Speed Meets Logic',
+    excerpt: 'Passing the keyboard mid-problem teaches cleaner code faster than any textbook. Recapping our loudest, sharpest campus coding sprints.',
+    tag: 'Engineering',
+    readTime: '5 min read',
+    accent: '#a3e635',
+    date: 'October 2024',
+    featured: false,
+    coverImage: '/images/Events/posters/codetrek.jpg',
+  },
+  {
+    id: 'designing-brands-and-bold-ideas',
+    title: 'Brand Brawl & IdeaUtsav: Designing Under Pressure',
+    excerpt: 'How designers, storytellers, and developers collided to craft full product identities and startup pitches in just a few hours.',
+    tag: 'Design',
+    readTime: '4 min read',
+    accent: '#c084fc',
+    date: 'November 2024',
+    featured: false,
+    coverImage: '/images/Events/posters/brand-brawl.jpg',
+  },
+  {
+    id: 'behind-the-scenes-event-craft',
+    title: 'How 24 Students Run Campus-Wide Tech Fests',
+    excerpt: 'Sponsors, stage rigs, midnight checklists, and backup plans — the untold story of what it takes to organize Hashtag events.',
+    tag: 'Community',
+    readTime: '6 min read',
+    accent: '#facc15',
+    date: 'January 2025',
+    featured: false,
+    coverImage: '/images/Events/photos/img1.png',
   },
 ]
 
@@ -589,26 +635,36 @@ export const MILESTONES: Milestone[] = [
     year: '2019',
     title: 'Founded',
     description: 'Hashtag Official was born at JIMS Greater Noida with a vision to bridge the gap between academics and industry.',
+    image: '/images/team-hero.jpg',
+    badge: 'CHAPTER 01 · ORIGIN',
   },
   {
     year: '2019',
     title: 'First Event — Treasure Hunt',
-    description: 'Our debut event was a mystery-filled adventure that set the tone for everything that followed.',
+    description: 'Our debut campus event was a mystery-filled adventure that sparked our signature collaborative culture.',
+    image: '/images/Events/posters/treasure-hunt.jpg',
+    badge: 'CHAPTER 02 · DEBUT HUNT',
   },
   {
     year: '2024',
     title: 'CodeTrek & Brand Brawl',
-    description: 'Expanded into technical events — coding challenges, web design competitions, and collaboration with industry.',
+    description: 'Expanded into technical arenas — timed coding relays, UI/UX brand battles, and creative dev competitions.',
+    image: '/images/Events/posters/codetrek.jpg',
+    badge: 'CHAPTER 03 · TECH ARENA',
   },
   {
     year: '2024',
     title: 'IdeaUtsav',
-    description: 'Hosted our flagship ideation festival, celebrating innovation and problem-solving across departments.',
+    description: 'Hosted our flagship ideation festival, celebrating startup thinking, rapid prototyping, and cross-campus pitches.',
+    image: '/images/Events/posters/ideautsav.jpg',
+    badge: 'CHAPTER 04 · IDEATION',
   },
   {
     year: '2025',
     title: 'Microsoft Partnership',
     description: 'Partnered with Microsoft for the TroubleShoot Ideathon — students pitching live at Microsoft Office Noida.',
+    image: '/images/Events/posters/troubleshoot.jpg',
+    badge: 'CHAPTER 05 · INDUSTRY',
   },
 ]
 

@@ -1,13 +1,10 @@
-import { useEffect, useRef, useCallback } from 'react'
-import { motion } from 'framer-motion'
-import { gsap } from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { useState } from 'react'
+import { motion, AnimatePresence } from 'framer-motion'
+import { ChevronLeft, ChevronRight } from 'lucide-react'
 import FlipCard from '../components/ui/FlipCard'
 import { MILESTONES, ABOUT_CONTENT, JIMS_RELATION } from '../constants/data'
 
-gsap.registerPlugin(ScrollTrigger)
-
-const PRESET_OFFSETS = ['-30px', '35px', '-25px', '40px', '-35px']
+const CHAPTER_ACCENTS = ['#e5ff00', '#ff2e93', '#06b6d4', '#c084fc', '#a3e635']
 
 const VALUES = [
   {
@@ -144,162 +141,8 @@ function AboutValuesSection() {
 }
 
 export default function About(): JSX.Element {
-  const timelineWrap = useRef<HTMLDivElement>(null)
-  const progressLine = useRef<SVGPathElement>(null)
-  const nodeRefs = useRef<(HTMLDivElement | null)[]>([])
-  const cardRefs = useRef<(HTMLDivElement | null)[]>([])
-
-  const updateTimeline = useCallback(() => {
-    const wrap = timelineWrap.current
-    const line = progressLine.current as SVGPathElement | null
-    if (!wrap || !line) return
-
-    const wrapRect = wrap.getBoundingClientRect()
-    const winH = window.innerHeight
-
-    const firstDot = nodeRefs.current[0]
-    const lastDot = nodeRefs.current[nodeRefs.current.length - 1]
-    if (!firstDot || !lastDot) return
-
-    const firstRect = firstDot.getBoundingClientRect()
-    const lastRect = lastDot.getBoundingClientRect()
-
-    const topOffset = firstRect.top + firstRect.height / 2 - wrapRect.top
-    const bottomOffset = wrapRect.bottom - (lastRect.top + lastRect.height / 2)
-    const totalHeight = wrapRect.height - topOffset - bottomOffset
-
-    const currentScroll = window.scrollY
-    const firstDotDocTop = currentScroll + firstRect.top
-    const lastDotDocTop = currentScroll + lastRect.top
-
-    const startScroll = firstDotDocTop - winH * 0.8
-    const endScroll = lastDotDocTop - winH * 0.55
-
-    let progress = 0
-    if (endScroll > startScroll) {
-      progress = (currentScroll - startScroll) / (endScroll - startScroll)
-    }
-
-    const maxScroll = document.documentElement.scrollHeight - winH
-    if (currentScroll >= maxScroll - 15) {
-      progress = 1
-    } else {
-      progress = Math.min(1, Math.max(0, progress))
-    }
-
-    const lengthStr = wrap.getAttribute('data-path-length')
-    if (lengthStr) {
-      const length = parseFloat(lengthStr)
-      line.style.strokeDashoffset = `${length * (1 - progress)}`
-    }
-
-    nodeRefs.current.forEach((node, i) => {
-      if (!node) return
-      const nodeRect = node.getBoundingClientRect()
-      const dotCenterOffset = nodeRect.top + nodeRect.height / 2 - wrapRect.top
-      const dotRelativePosition = totalHeight > 0 ? (dotCenterOffset - topOffset) / totalHeight : 0
-      const active = progress >= dotRelativePosition
-
-      if (active) {
-        node.style.background = '#e5ff00'
-        node.style.boxShadow = '0 0 0 4px rgba(229,255,0,0.35)'
-        node.style.transform = 'scale(1.2)'
-        const card = cardRefs.current[i]
-        if (card && card.style.opacity === '0') {
-          card.style.transition =
-            'opacity 0.4s cubic-bezier(0.16,1,0.3,1), transform 0.4s cubic-bezier(0.16,1,0.3,1)'
-          card.style.opacity = '1'
-          card.style.transform = 'none'
-          void card.offsetHeight
-        }
-      } else {
-        node.style.background = '#6d28d9'
-        node.style.boxShadow = 'none'
-        node.style.transform = 'scale(1)'
-      }
-    })
-  }, [])
-
-  useEffect(() => {
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-
-    const updateLinePosition = () => {
-      const wrap = timelineWrap.current
-      const line = progressLine.current as SVGPathElement | null
-      const track = document.getElementById('timeline-track-path') as SVGPathElement | null
-      const dots = nodeRefs.current.filter((dot): dot is HTMLDivElement => dot !== null)
-
-      if (!wrap || !line || !track || dots.length < 2) return
-
-      const wrapRect = wrap.getBoundingClientRect()
-
-      const points = dots.map((dot) => {
-        const rect = dot.getBoundingClientRect()
-        return {
-          x: rect.left + rect.width / 2 - wrapRect.left,
-          y: rect.top + rect.height / 2 - wrapRect.top,
-        }
-      })
-
-      let d = `M ${points[0].x} ${points[0].y}`
-      for (let i = 1; i < points.length; i++) {
-        const p0 = points[i - 1]
-        const p1 = points[i]
-        const cpY1 = p0.y + (p1.y - p0.y) / 2
-        const cpY2 = p0.y + (p1.y - p0.y) / 2
-        d += ` C ${p0.x} ${cpY1}, ${p1.x} ${cpY2}, ${p1.x} ${p1.y}`
-      }
-
-      track.setAttribute('d', d)
-      line.setAttribute('d', d)
-
-      const length = line.getTotalLength()
-      line.style.strokeDasharray = `${length}`
-      wrap.setAttribute('data-path-length', `${length}`)
-      updateTimeline()
-    }
-
-    const timer = setTimeout(updateLinePosition, 100)
-    window.addEventListener('resize', updateLinePosition)
-
-    if (prefersReduced) {
-      nodeRefs.current.forEach((n) => {
-        if (!n) return
-        n.style.background = '#e5ff00'
-        n.style.transform = 'scale(1)'
-      })
-      cardRefs.current.forEach((c) => {
-        if (!c) return
-        c.style.opacity = '1'
-        c.style.transform = 'none'
-      })
-      return () => {
-        clearTimeout(timer)
-        window.removeEventListener('resize', updateLinePosition)
-      }
-    }
-
-    let ticking = false
-    const onScroll = () => {
-      if (!ticking) {
-        requestAnimationFrame(() => {
-          updateTimeline()
-          ticking = false
-        })
-        ticking = true
-      }
-    }
-
-    updateTimeline()
-    window.addEventListener('scroll', onScroll, { passive: true })
-
-    return () => {
-      clearTimeout(timer)
-      window.removeEventListener('scroll', onScroll)
-      window.removeEventListener('resize', updateLinePosition)
-      ScrollTrigger.getAll().forEach((t) => t.kill())
-    }
-  }, [updateTimeline])
+  const [activeStep, setActiveStep] = useState(0)
+  const activeMilestone = MILESTONES[activeStep] || MILESTONES[0]
 
   return (
     <div className="relative z-10 pt-24">
@@ -430,105 +273,244 @@ export default function About(): JSX.Element {
       {/* ── VALUES — FLIP CARDS ──────────────────────────────── */}
       <AboutValuesSection />
 
-      {/* ── TIMELINE ─────────────────────────────────────────── */}
+      {/* ── JOURNEY WAVY FLOWCHART (Dark Palette + Years + Event Photos) ── */}
       <section className="section px-6">
         <div className="max-w-7xl mx-auto">
-          <div className="mb-14">
+          <div className="mb-12 text-center">
             <span className="pill pill-green mb-4 inline-flex">Milestones</span>
-            <h2 className="text-4xl md:text-5xl font-display font-bold text-white drop-shadow-[4px_4px_0_#111]">
+            <h2 className="text-4xl md:text-6xl font-display font-bold text-white drop-shadow-[4px_4px_0_#111]">
               Our <span className="text-[#e5ff00]">Journey</span>
             </h2>
+            <p className="text-text-muted mt-3 max-w-2xl mx-auto font-body text-sm sm:text-base">
+              Trace the Hashtag timeline from our 2019 spark to pitching live at Microsoft Noida.
+            </p>
           </div>
 
-          <div className="relative" ref={timelineWrap}>
-            <svg className="absolute inset-0 w-full h-full pointer-events-none" style={{ zIndex: 0 }}>
-              <defs>
-                <linearGradient id="timeline-gradient" x1="0%" y1="0%" x2="0%" y2="100%">
-                  <stop offset="0%" stopColor="#e5ff00" />
-                  <stop offset="100%" stopColor="#a855f7" />
-                </linearGradient>
-              </defs>
-              <path id="timeline-track-path" fill="none" stroke="rgba(255,255,255,0.12)" strokeWidth="4" />
+          {/* ── Top Wavy Year Selector Strip ── */}
+          <div className="xp-window mb-8 bg-[#120826] p-4 sm:p-6 relative overflow-hidden">
+            {/* Wavy SVG Flowstrip behind the year nodes */}
+            <svg
+              className="hidden lg:block absolute inset-x-8 top-1/2 -translate-y-1/2 w-[calc(100%-4rem)] h-12 pointer-events-none z-0"
+              viewBox="0 0 1000 60"
+              preserveAspectRatio="none"
+            >
               <path
-                id="timeline-progress-path"
-                ref={progressLine}
+                d="M 20 30 Q 140 5, 260 30 T 500 30 T 740 30 T 980 30"
                 fill="none"
-                stroke="url(#timeline-gradient)"
-                strokeWidth="4"
+                stroke="#4c1d95"
+                strokeWidth="6"
                 strokeLinecap="round"
-                style={{
-                  willChange: 'stroke-dashoffset',
-                  transition: 'stroke-dashoffset 0.05s linear',
-                }}
+              />
+              <path
+                d="M 20 30 Q 140 5, 260 30 T 500 30 T 740 30 T 980 30"
+                fill="none"
+                stroke="#e5ff00"
+                strokeWidth="3"
+                strokeDasharray="10 6"
+                strokeLinecap="round"
               />
             </svg>
 
-            <div className="flex flex-col gap-0">
+            <div className="relative z-10 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3 lg:gap-4">
               {MILESTONES.map((m, idx) => {
-                const isLeft = idx % 2 === 0
+                const isActive = idx === activeStep
+                const accent = CHAPTER_ACCENTS[idx % CHAPTER_ACCENTS.length]
+                const waveOffset = idx % 2 === 0 ? 'lg:-translate-y-1.5' : 'lg:translate-y-1.5'
                 return (
-                  <div
+                  <button
                     key={`${m.year}-${m.title}`}
-                    className={`flex items-start sm:items-center gap-4 sm:gap-8 py-6 sm:py-10 flex-row ${
-                      isLeft ? 'sm:flex-row' : 'sm:flex-row-reverse'
+                    type="button"
+                    onClick={() => setActiveStep(idx)}
+                    className={`flex items-center lg:flex-col gap-3 lg:gap-1.5 px-4 py-2.5 rounded-md border-[3px] border-[#111111] transition-all cursor-pointer text-left lg:text-center lg:flex-1 ${waveOffset} ${
+                      isActive
+                        ? 'bg-[#e5ff00] text-[#111111] shadow-[4px_4px_0_#111] scale-[1.03]'
+                        : 'bg-[#26124b] text-white shadow-[3px_3px_0_#111] hover:bg-[#381b6e]'
+                    }`}
+                  >
+                    <span
+                      className="px-3 py-0.5 border-2 border-[#111111] font-cartoon text-sm font-bold tracking-wider flex-shrink-0"
+                      style={{
+                        background: isActive ? '#111111' : accent,
+                        color: isActive ? '#e5ff00' : '#111111',
+                      }}
+                    >
+                      {m.year}
+                    </span>
+                    <span className="font-display text-xs font-bold leading-tight truncate max-w-[170px]">
+                      {m.title}
+                    </span>
+                  </button>
+                )
+              })}
+            </div>
+          </div>
+
+          {/* ── Active Milestone Spotlight Window (Rich Dark Purple Palette) ── */}
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={`${activeMilestone.year}-${activeMilestone.title}`}
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.25 }}
+              className="xp-window mb-12 overflow-hidden"
+            >
+              <div className="xp-titlebar px-4 py-2.5">
+                <span className="font-cartoon text-sm sm:text-base font-bold tracking-wider text-[#e5ff00]">
+                  {activeMilestone.year} — {activeMilestone.title}
+                </span>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setActiveStep((prev) => (prev - 1 + MILESTONES.length) % MILESTONES.length)
+                    }
+                    className="xp-win-ctrl w-6 h-6 flex items-center justify-center cursor-pointer"
+                    aria-label="Previous journey milestone"
+                  >
+                    <ChevronLeft size={14} strokeWidth={2.8} />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setActiveStep((prev) => (prev + 1) % MILESTONES.length)}
+                    className="xp-win-ctrl w-6 h-6 flex items-center justify-center cursor-pointer"
+                    aria-label="Next journey milestone"
+                  >
+                    <ChevronRight size={14} strokeWidth={2.8} />
+                  </button>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 lg:grid-cols-12 bg-[#1c0d38] text-white halftone-dots">
+                <div className="lg:col-span-5 p-4 sm:p-6 bg-[#130729] border-b-[3px] lg:border-b-0 lg:border-r-[3px] border-[#111111] flex items-center justify-center">
+                  <div className="w-full overflow-hidden border-[3px] border-[#111111] shadow-[5px_5px_0_#111] bg-[#2a1554] aspect-[4/3]">
+                    <img
+                      src={activeMilestone.image}
+                      alt={activeMilestone.title}
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                </div>
+                <div className="lg:col-span-7 p-6 sm:p-10 flex flex-col justify-between gap-6">
+                  <div>
+                    <div className="mb-4">
+                      <span
+                        className="inline-block px-4 py-1 border-2 border-[#111111] shadow-[3px_3px_0_#111] font-cartoon text-lg font-bold text-[#111111] tracking-wide"
+                        style={{ background: CHAPTER_ACCENTS[activeStep % CHAPTER_ACCENTS.length] }}
+                      >
+                        {activeMilestone.year}
+                      </span>
+                    </div>
+                    <h3 className="text-3xl sm:text-4xl font-display font-bold text-white drop-shadow-[2px_2px_0_#111] mb-4 leading-tight">
+                      {activeMilestone.title}
+                    </h3>
+                    <p className="text-[#e2d9f3] font-body text-base sm:text-lg leading-relaxed">
+                      {activeMilestone.description}
+                    </p>
+                  </div>
+
+                  <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t-2 border-white/15">
+                    <span className="font-mono text-xs text-[#e5ff00] font-bold uppercase">
+                      Select any year card in the wavy strip below
+                    </span>
+                    <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setActiveStep((prev) => (prev - 1 + MILESTONES.length) % MILESTONES.length)
+                        }
+                        className="xp-bevel-btn px-4 py-2 text-xs font-bold cursor-pointer inline-flex items-center gap-1"
+                      >
+                        <ChevronLeft size={14} /> PREV
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setActiveStep((prev) => (prev + 1) % MILESTONES.length)}
+                        className="px-4 py-2 rounded-md bg-[#e5ff00] hover:bg-white text-[#111111] border-2 border-[#111111] shadow-[3px_3px_0_#111] font-display font-bold text-xs cursor-pointer inline-flex items-center gap-1 transition-colors"
+                      >
+                        NEXT <ChevronRight size={14} />
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+          </AnimatePresence>
+
+          {/* ── Wavy Flowchart Cards with Continuous Flowstrip (Dark Palette, Years Only) ── */}
+          <div className="relative py-4">
+            {/* Wavy SVG Flowstrip weaving across all 5 milestone cards on desktop */}
+            <svg
+              className="hidden lg:block absolute inset-x-0 top-1/2 -translate-y-1/2 w-full h-36 pointer-events-none z-0 overflow-visible"
+              viewBox="0 0 1200 140"
+              preserveAspectRatio="none"
+            >
+              <path
+                d="M 40 50 C 160 15, 220 105, 340 95 C 460 85, 500 25, 620 45 C 740 65, 780 115, 900 90 C 1020 65, 1080 35, 1160 55"
+                fill="none"
+                stroke="#111111"
+                strokeWidth="12"
+                strokeLinecap="round"
+              />
+              <path
+                d="M 40 50 C 160 15, 220 105, 340 95 C 460 85, 500 25, 620 45 C 740 65, 780 115, 900 90 C 1020 65, 1080 35, 1160 55"
+                fill="none"
+                stroke="#e5ff00"
+                strokeWidth="5"
+                strokeLinecap="round"
+              />
+              <path
+                d="M 40 50 C 160 15, 220 105, 340 95 C 460 85, 500 25, 620 45 C 740 65, 780 115, 900 90 C 1020 65, 1080 35, 1160 55"
+                fill="none"
+                stroke="#ff2e93"
+                strokeWidth="2.5"
+                strokeDasharray="12 10"
+                strokeLinecap="round"
+              />
+            </svg>
+
+            <div className="relative z-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6 items-start">
+              {MILESTONES.map((m, idx) => {
+                const isSelected = idx === activeStep
+                const accent = CHAPTER_ACCENTS[idx % CHAPTER_ACCENTS.length]
+                const waveStagger = idx % 2 === 0 ? 'lg:-translate-y-4' : 'lg:translate-y-6'
+                return (
+                  <motion.button
+                    type="button"
+                    key={`card-${m.year}-${m.title}`}
+                    onClick={() => setActiveStep(idx)}
+                    whileHover={{ y: -6 }}
+                    className={`xp-window text-left flex flex-col cursor-pointer transition-all ${waveStagger} ${
+                      isSelected
+                        ? 'ring-4 ring-[#e5ff00]'
+                        : 'opacity-95 hover:opacity-100'
                     }`}
                   >
                     <div
-                      ref={(el) => {
-                        cardRefs.current[idx] = el
-                      }}
-                      className={`flex-1 ${
-                        isLeft ? 'sm:text-right sm:pr-8' : 'sm:text-left sm:pl-8'
-                      } text-left px-2 order-2 sm:order-none ${
-                        isLeft
-                          ? '[--initial-transform:translateY(20px)] sm:[--initial-transform:translateX(-20px)]'
-                          : '[--initial-transform:translateY(20px)] sm:[--initial-transform:translateX(20px)]'
-                      }`}
-                      style={{
-                        opacity: 0,
-                        transform: 'var(--initial-transform)',
-                        willChange: 'opacity, transform',
-                      }}
+                      className="px-3.5 py-2 border-b-[3px] border-[#111111] flex items-center justify-between"
+                      style={{ background: accent }}
                     >
-                      <div className="inline-block xp-window p-5 text-left max-w-md w-full bg-[#faf7ee]">
-                        <span className="inline-block px-2.5 py-0.5 bg-[#e5ff00] border border-[#111111] font-pixel text-[10px] text-[#111111] mb-2">
-                          {m.year}
-                        </span>
-                        <h3 className="text-xl font-display font-bold mb-1.5 text-[#111111]">
-                          {m.title}
-                        </h3>
-                        <p className="text-[#333333] text-sm font-body leading-relaxed">
-                          {m.description}
-                        </p>
-                      </div>
+                      <span className="font-cartoon text-base font-bold text-[#111111] tracking-wider">
+                        {m.year}
+                      </span>
+                      <span className="w-2.5 h-2.5 rounded-full bg-[#111111]" />
                     </div>
-
-                    <div
-                      className="flex-shrink-0 w-9 relative z-10 flex items-center justify-center pt-1 sm:pt-0 order-1 sm:order-none [--dot-offset-val:0px] sm:[--dot-offset-val:var(--dot-offset)]"
-                      style={
-                        {
-                          '--dot-offset': PRESET_OFFSETS[idx],
-                          transform: 'translateX(var(--dot-offset-val, 0px))',
-                        } as React.CSSProperties
-                      }
-                    >
-                      <div
-                        ref={(el) => {
-                          nodeRefs.current[idx] = el
-                        }}
-                        style={{
-                          width: '18px',
-                          height: '18px',
-                          borderRadius: '2px',
-                          background: '#6d28d9',
-                          border: '3px solid #111111',
-                          transition: 'all 0.35s ease',
-                        }}
+                    <div className="p-2.5 bg-[#14082b] border-b-2 border-[#111111]">
+                      <img
+                        src={m.image}
+                        alt={m.title}
+                        className="w-full h-36 object-cover border border-[#111111]"
                       />
                     </div>
-
-                    <div className="hidden sm:flex flex-1 sm:order-none" />
-                  </div>
+                    <div className="p-4 bg-[#221044] text-white halftone-dots flex-1 flex flex-col justify-between gap-2">
+                      <h4 className="font-display font-bold text-base leading-snug text-[#e5ff00]">
+                        {m.title}
+                      </h4>
+                      <p className="font-body text-xs text-[#e2d9f3] line-clamp-3 leading-relaxed">
+                        {m.description}
+                      </p>
+                    </div>
+                  </motion.button>
                 )
               })}
             </div>

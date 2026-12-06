@@ -95,7 +95,7 @@ const TeamCard3D: React.FC<TeamCard3DProps> = ({ member, accentColor = '#e5ff00'
               transform: 'rotateY(0deg)',
               borderRadius: '6px',
               overflow: 'hidden',
-              background: '#faf7ee',
+              background: '#1e0e3d',
               border: '3px solid #111111',
               boxShadow: '6px 6px 0px #111111',
               display: 'flex',
@@ -175,7 +175,7 @@ const TeamCard3D: React.FC<TeamCard3DProps> = ({ member, accentColor = '#e5ff00'
 
             {/* Info Footer */}
             <div
-              className="halftone-dots-dark"
+              className="halftone-dots"
               style={{
                 flex: '1 1 0',
                 padding: '10px 12px',
@@ -192,7 +192,7 @@ const TeamCard3D: React.FC<TeamCard3DProps> = ({ member, accentColor = '#e5ff00'
                 style={{
                   fontWeight: 700,
                   fontSize: 'clamp(0.9rem, 3.5vw, 1.15rem)',
-                  color: '#111111',
+                  color: '#ffffff',
                   lineHeight: 1.15,
                   margin: 0,
                   wordBreak: 'break-word',
@@ -203,24 +203,24 @@ const TeamCard3D: React.FC<TeamCard3DProps> = ({ member, accentColor = '#e5ff00'
               <p
                 className="font-retro"
                 style={{
-                  fontSize: '9px',
+                  fontSize: '10px',
                   fontWeight: 700,
-                  letterSpacing: '0.1em',
+                  letterSpacing: '0.08em',
                   textTransform: 'uppercase',
-                  color: '#6d28d9',
+                  color: accentColor,
                   margin: 0,
                   overflow: 'hidden',
                   textOverflow: 'ellipsis',
                   whiteSpace: 'nowrap',
                 }}
               >
-                [{member.department}]
+                {member.department}
               </p>
               <p
                 className="hidden sm:block font-mono"
                 style={{
                   fontSize: '8px',
-                  color: '#555555',
+                  color: '#d8ccf2',
                   marginTop: '2px',
                   letterSpacing: '0.08em',
                   textTransform: 'uppercase',

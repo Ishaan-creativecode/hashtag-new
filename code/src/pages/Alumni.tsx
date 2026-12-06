@@ -129,23 +129,13 @@ export default function Alumni(): JSX.Element {
 
       <section className="section px-6">
         <div className="max-w-7xl mx-auto">
-          <motion.div
-            layout
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8"
-          >
-            {ALUMNI.map((a, idx) => (
-              <motion.div
-                key={a.name}
-                layout
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: idx * 0.04, duration: 0.45 }}
-              >
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+            {ALUMNI.map((a) => (
+              <div key={a.name} className="h-full">
                 <AlumniCard3D member={a} />
-              </motion.div>
+              </div>
             ))}
-          </motion.div>
+          </div>
         </div>
       </section>
     </div>

@@ -1,5 +1,4 @@
-import React, { useRef } from 'react'
-import { motion, useSpring, useTransform } from 'framer-motion'
+import React from 'react'
 
 interface AlumniMember {
   name: string
@@ -22,52 +21,20 @@ interface AlumniCardProps {
 
 const AlumniCard: React.FC<AlumniCardProps> = ({ member }) => {
   const { name, role, photo, accent, email, linkedin, social } = member
-  const containerRef = useRef<HTMLDivElement>(null)
 
-  const x = useSpring(0, { stiffness: 140, damping: 22 })
-  const y = useSpring(0, { stiffness: 140, damping: 22 })
-
-  const rotateX = useTransform(y, [-0.5, 0.5], [7, -7])
-  const rotateY = useTransform(x, [-0.5, 0.5], [-7, 7])
-
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    const rect = containerRef.current?.getBoundingClientRect()
-    if (!rect) return
-    const px = (e.clientX - rect.left) / rect.width - 0.5
-    const py = (e.clientY - rect.top) / rect.height - 0.5
-    x.set(px)
-    y.set(py)
-  }
-
-  const handleMouseLeave = () => {
-    x.set(0)
-    y.set(0)
-  }
+  const atIndex = role.indexOf('@')
+  const roleTitle = atIndex !== -1 ? role.slice(0, atIndex).trim() : role
+  const roleOrg = atIndex !== -1 ? role.slice(atIndex).trim() : ''
 
   return (
-    <motion.div
-      ref={containerRef}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      style={{
-        rotateX,
-        rotateY,
-        transformStyle: 'preserve-3d',
-        perspective: 1200,
-        willChange: 'transform',
-      }}
-      className="relative w-full h-full group"
-    >
-      <div className="xp-window h-full flex flex-col transition-transform duration-200 group-hover:-translate-y-1">
+    <div className="relative w-full h-full group">
+      <div className="xp-window h-full flex flex-col overflow-hidden transition-transform duration-200 group-hover:-translate-y-1.5">
         {/* XP Window Titlebar */}
         <div
-          className="px-3 py-1.5 border-b-2 border-[#111111] flex items-center justify-between"
+          className="px-3.5 py-2 border-b-[3px] border-[#111111] flex items-center justify-between"
           style={{ background: accent || '#e5ff00' }}
         >
-          <span className="font-display text-[10px] font-bold text-[#111111] truncate uppercase">
+          <span className="font-mono text-[10px] font-bold text-[#111111] truncate uppercase tracking-wider">
             Alumni Profile
           </span>
           <div className="flex items-center gap-1">
@@ -76,36 +43,57 @@ const AlumniCard: React.FC<AlumniCardProps> = ({ member }) => {
           </div>
         </div>
 
-        {/* Body */}
-        <div className="p-6 sm:p-7 bg-[#faf7ee] halftone-dots-dark flex-1 flex flex-col items-center justify-between text-center gap-4">
-          {/* Photo Frame */}
-          <div className="relative">
-            <div className="w-24 h-24 sm:w-28 sm:h-28 p-1 bg-[#6d28d9] border-2 border-[#111111] shadow-pixel">
-              <img
-                src={photo}
-                alt={name}
-                className="w-full h-full object-cover border border-[#111111] transition-transform duration-500 group-hover:scale-105"
-                onError={(e) => {
-                  e.currentTarget.src = `https://api.dicebear.com/7.x/initials/svg?seed=${encodeURIComponent(name)}&backgroundColor=6d28d9&textColor=e5ff00`
-                }}
-              />
-            </div>
+        {/* High-Visibility Bright-Backdrop Photo Frame (Centered Cutouts for all Alumni) */}
+        <div className="p-3 bg-[#14082b] border-b-[3px] border-[#111111]">
+          <div
+            className="w-full h-72 sm:h-80 overflow-hidden border-2 border-[#111111] shadow-[4px_4px_0_#111] flex items-center justify-center"
+            style={{
+              background: 'radial-gradient(circle at 50% 42%, #a855f7 0%, #6d28d9 58%, #3b1f7a 100%)',
+            }}
+          >
+            <img
+              src={photo}
+              alt={name}
+              loading="eager"
+              decoding="async"
+              className="w-full h-full object-contain object-center p-2 transition-transform duration-500 group-hover:scale-105"
+              onError={(e) => {
+                e.currentTarget.src = `https://api.dicebear.com/7.x/initials/svg?seed=${encodeURIComponent(name)}&backgroundColor=6d28d9&textColor=e5ff00`
+              }}
+            />
           </div>
+        </div>
 
-          {/* Info */}
-          <div className="flex flex-col gap-1.5 w-full">
-            <h3 className="text-xl font-display font-bold text-[#111111] leading-tight">
+        {/* Details Below Image in Crisp Contrasting Fonts (Dark Theme Palette) */}
+        <div className="p-5 sm:p-6 bg-[#1e0e3d] halftone-dots flex-1 flex flex-col items-center justify-between text-center gap-4">
+          <div className="flex flex-col items-center gap-2 w-full">
+            <h3 className="text-2xl font-cartoon font-bold text-white tracking-wide leading-tight drop-shadow-[2px_2px_0_#111]">
               {name}
             </h3>
-            <div className="inline-block mx-auto px-2.5 py-1 bg-[#e5ff00] border-2 border-[#111111] shadow-[2px_2px_0_#111]">
-              <p className="font-retro text-[10px] font-bold text-[#111111] uppercase">
-                {role}
-              </p>
-            </div>
+
+            <p className="font-body font-semibold text-sm text-[#e2d9f3] leading-snug">
+              {roleTitle}
+            </p>
+
+            {roleOrg ? (
+              <span
+                className="inline-block px-3 py-1 border-2 border-[#111111] shadow-[2px_2px_0_#111] font-mono text-xs font-bold text-[#111111] tracking-tight"
+                style={{ background: accent || '#e5ff00' }}
+              >
+                {roleOrg}
+              </span>
+            ) : (
+              <span
+                className="inline-block px-3 py-1 border-2 border-[#111111] shadow-[2px_2px_0_#111] font-mono text-[11px] font-bold text-[#111111] uppercase tracking-wider"
+                style={{ background: accent || '#e5ff00' }}
+              >
+                Hashtag Alumni
+              </span>
+            )}
           </div>
 
           {/* Social Buttons */}
-          <div className="mt-auto flex items-center gap-2.5 pt-2">
+          <div className="w-full pt-3 border-t-2 border-white/15 flex items-center justify-center gap-2.5">
             {email && (
               <SocialBtn href={`mailto:${email}`} label="Email">
                 <EnvelopeIcon />
@@ -139,7 +127,7 @@ const AlumniCard: React.FC<AlumniCardProps> = ({ member }) => {
           </div>
         </div>
       </div>
-    </motion.div>
+    </div>
   )
 }
 

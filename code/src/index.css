@@ -176,22 +176,24 @@ h1, h2, h3, h4, h5, h6 {
 /* ══════════════════════════════════════════════════════════════
    WINDOWS XP / RETRO 98 UI PRIMITIVES
    ══════════════════════════════════════════════════════════════ */
-.xp-window {
-  background: var(--xp-cream);
-  color: #111111;
-  border: 3px solid #111111;
-  box-shadow: 6px 6px 0px #111111;
-  border-radius: 8px;
-  overflow: hidden;
-}
+@layer components {
+  .xp-window {
+    background: var(--xp-cream);
+    color: #111111;
+    border: 3px solid #111111;
+    box-shadow: 6px 6px 0px #111111;
+    border-radius: 8px;
+    overflow: hidden;
+  }
 
-.xp-window-dark {
-  background: #1d0e3c;
-  color: #ffffff;
-  border: 2px solid #e5ff00;
-  box-shadow: 6px 6px 0px #000000;
-  border-radius: 8px;
-  overflow: hidden;
+  .xp-window-dark {
+    background: #1d0e3c;
+    color: #ffffff;
+    border: 2px solid #e5ff00;
+    box-shadow: 6px 6px 0px #000000;
+    border-radius: 8px;
+    overflow: hidden;
+  }
 }
 
 .xp-titlebar {

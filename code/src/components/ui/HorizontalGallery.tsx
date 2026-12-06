@@ -1,4 +1,6 @@
 import React, { useEffect, useRef, useState, useCallback } from 'react'
+import { createPortal } from 'react-dom'
+import { ChevronLeft, ChevronRight, Maximize2, X } from 'lucide-react'
 
 interface HorizontalGalleryProps {
   images: Array<{ src: string; alt: string }>
@@ -19,19 +21,12 @@ const HorizontalGallery: React.FC<HorizontalGalleryProps> = ({
   const trackRef = useRef<HTMLDivElement>(null)
   const cardRefs = useRef<(HTMLDivElement | null)[]>([])
   const [activeIndex, setActiveIndex] = useState(0)
-  const autoplayStoppedRef = useRef(false)
-  const autoplayTimerRef = useRef<ReturnType<typeof setInterval> | null>(null)
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null)
+  const isHoveredRef = useRef(false)
   const isDownRef = useRef(false)
+  const didDragRef = useRef(false)
   const startXRef = useRef(0)
   const scrollStartRef = useRef(0)
-
-  const stopAutoplay = useCallback(() => {
-    autoplayStoppedRef.current = true
-    if (autoplayTimerRef.current) {
-      clearInterval(autoplayTimerRef.current)
-      autoplayTimerRef.current = null
-    }
-  }, [])
 
   const scrollToCard = useCallback(
     (index: number) => {
@@ -53,8 +48,8 @@ const HorizontalGallery: React.FC<HorizontalGalleryProps> = ({
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     if (prefersReduced) return
 
-    autoplayTimerRef.current = setInterval(() => {
-      if (autoplayStoppedRef.current) return
+    const timer = setInterval(() => {
+      if (isHoveredRef.current || isDownRef.current || lightboxIndex !== null) return
       setActiveIndex((prev) => {
         const next = (prev + 1) % images.length
         const track = trackRef.current
@@ -66,18 +61,16 @@ const HorizontalGallery: React.FC<HorizontalGalleryProps> = ({
         }
         return next
       })
-    }, 2800)
+    }, 2600)
 
-    return () => {
-      if (autoplayTimerRef.current) clearInterval(autoplayTimerRef.current)
-    }
-  }, [images.length])
+    return () => clearInterval(timer)
+  }, [images.length, lightboxIndex])
 
   const onMouseDown = (e: React.MouseEvent<HTMLDivElement>) => {
-    stopAutoplay()
     const track = trackRef.current
     if (!track) return
     isDownRef.current = true
+    didDragRef.current = false
     startXRef.current = e.pageX - track.offsetLeft
     scrollStartRef.current = track.scrollLeft
   }
@@ -88,14 +81,50 @@ const HorizontalGallery: React.FC<HorizontalGalleryProps> = ({
     if (!track) return
     e.preventDefault()
     const x = e.pageX - track.offsetLeft
+    if (Math.abs(x - startXRef.current) > 6) {
+      didDragRef.current = true
+    }
     const walk = (x - startXRef.current) * 1.35
     track.scrollLeft = scrollStartRef.current - walk
   }
 
-  const onMouseUpOrLeave = () => {
-    if (!isDownRef.current) return
+  const onMouseUpOrLeaveTrack = () => {
     isDownRef.current = false
   }
+
+  const openLightbox = (index: number) => {
+    const clamped = ((index % images.length) + images.length) % images.length
+    scrollToCard(clamped)
+    setLightboxIndex(clamped)
+  }
+
+  const stepLightbox = useCallback(
+    (delta: number) => {
+      setLightboxIndex((prev) => {
+        if (prev === null) return null
+        const next = (((prev + delta) % images.length) + images.length) % images.length
+        scrollToCard(next)
+        return next
+      })
+    },
+    [images.length, scrollToCard]
+  )
+
+  useEffect(() => {
+    if (lightboxIndex === null) return
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setLightboxIndex(null)
+      else if (e.key === 'ArrowRight') stepLightbox(1)
+      else if (e.key === 'ArrowLeft') stepLightbox(-1)
+    }
+    const prevOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    window.addEventListener('keydown', handleKey)
+    return () => {
+      document.body.style.overflow = prevOverflow
+      window.removeEventListener('keydown', handleKey)
+    }
+  }, [lightboxIndex, stepLightbox])
 
   const activeSegments = Math.max(
     1,
@@ -122,10 +151,7 @@ const HorizontalGallery: React.FC<HorizontalGalleryProps> = ({
           <div className="flex items-center gap-2.5 self-start sm:self-end">
             <button
               type="button"
-              onClick={() => {
-                stopAutoplay()
-                scrollToCard(activeIndex - 1)
-              }}
+              onClick={() => scrollToCard(activeIndex - 1)}
               className="xp-bevel-btn px-4 py-2 text-xs font-bold cursor-pointer"
               aria-label="Previous Image"
             >
@@ -133,10 +159,7 @@ const HorizontalGallery: React.FC<HorizontalGalleryProps> = ({
             </button>
             <button
               type="button"
-              onClick={() => {
-                stopAutoplay()
-                scrollToCard(activeIndex + 1)
-              }}
+              onClick={() => scrollToCard(activeIndex + 1)}
               className="px-4 py-2 rounded-md bg-[#e5ff00] hover:bg-white text-[#111111] border-2 border-[#111111] shadow-[3px_3px_0_#111] font-display font-bold text-xs cursor-pointer transition-colors"
               aria-label="Next Image"
             >
@@ -158,15 +181,23 @@ const HorizontalGallery: React.FC<HorizontalGalleryProps> = ({
             </div>
           </div>
 
-          {/* Gallery Track */}
-          <div className="bg-[#1b0b38]/55 halftone-dots py-5 sm:py-6">
+          {/* Gallery Track (pauses slideshow while cursor is over the image block, resumes on leave) */}
+          <div
+            className="bg-[#1b0b38]/55 halftone-dots py-5 sm:py-6"
+            onMouseEnter={() => {
+              isHoveredRef.current = true
+            }}
+            onMouseLeave={() => {
+              isHoveredRef.current = false
+              onMouseUpOrLeaveTrack()
+            }}
+          >
             <div
               ref={trackRef}
               onMouseDown={onMouseDown}
               onMouseMove={onMouseMove}
-              onMouseUp={onMouseUpOrLeave}
-              onMouseLeave={onMouseUpOrLeave}
-              onTouchStart={stopAutoplay}
+              onMouseUp={onMouseUpOrLeaveTrack}
+              onMouseLeave={onMouseUpOrLeaveTrack}
               className="flex gap-4 sm:gap-6 overflow-x-auto px-5 sm:px-10 pb-2 snap-x snap-mandatory cursor-grab active:cursor-grabbing no-scrollbar"
               style={{ scrollbarWidth: 'none' }}
             >
@@ -179,10 +210,13 @@ const HorizontalGallery: React.FC<HorizontalGalleryProps> = ({
                       cardRefs.current[i] = el
                     }}
                     onClick={() => {
-                      stopAutoplay()
-                      scrollToCard(i)
+                      if (didDragRef.current) {
+                        didDragRef.current = false
+                        return
+                      }
+                      openLightbox(i)
                     }}
-                    className={`flex-shrink-0 snap-center w-[80vw] sm:w-[440px] md:w-[520px] xp-window cursor-pointer transition-all duration-300 ${
+                    className={`flex-shrink-0 snap-center w-[80vw] sm:w-[440px] md:w-[520px] xp-window cursor-pointer transition-all duration-300 group/card ${
                       isActive
                         ? 'scale-100 ring-4 ring-[#e5ff00]'
                         : 'scale-95 opacity-85 hover:opacity-100'
@@ -194,15 +228,21 @@ const HorizontalGallery: React.FC<HorizontalGalleryProps> = ({
                       }`}
                     >
                       <span>IMG_0{i + 1}.JPG</span>
-                      <span className="text-[10px] opacity-75">#{i + 1}</span>
+                      <span className="inline-flex items-center gap-1.5 text-[10px] opacity-85">
+                        <Maximize2 size={11} />
+                        #{i + 1}
+                      </span>
                     </div>
-                    <div className="p-2 bg-[#faf7ee]">
+                    <div className="p-2 bg-[#faf7ee] relative">
                       <img
                         src={img.src}
                         alt={img.alt}
                         className="w-full h-52 sm:h-72 object-cover border border-[#111111] select-none pointer-events-none"
                         loading={i < 2 ? 'eager' : 'lazy'}
                       />
+                      <span className="opacity-0 group-hover/card:opacity-100 transition-opacity absolute bottom-4 right-4 px-2.5 py-1 bg-[#111111]/85 text-[#e5ff00] border border-[#e5ff00] font-retro text-[10px] font-bold uppercase pointer-events-none">
+                        Click to Expand
+                      </span>
                     </div>
                   </div>
                 )
@@ -235,10 +275,7 @@ const HorizontalGallery: React.FC<HorizontalGalleryProps> = ({
                     key={idx}
                     type="button"
                     aria-label={`Jump to image ${targetSlide + 1}`}
-                    onClick={() => {
-                      stopAutoplay()
-                      scrollToCard(targetSlide)
-                    }}
+                    onClick={() => scrollToCard(targetSlide)}
                     className="flex-1 h-3 transition-all cursor-pointer"
                     style={{
                       background: filled ? swatch.color : 'rgba(255,255,255,0.08)',
@@ -251,6 +288,72 @@ const HorizontalGallery: React.FC<HorizontalGalleryProps> = ({
           </div>
         </div>
       </div>
+
+      {/* Fullscreen Retro XP Image Lightbox */}
+      {lightboxIndex !== null &&
+        typeof document !== 'undefined' &&
+        createPortal(
+          <div
+            className="fixed inset-0 z-[9999] bg-[#160a2e]/95 backdrop-blur-md flex items-center justify-center p-2 sm:p-4"
+            onClick={() => setLightboxIndex(null)}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Event Moment Fullscreen Viewer"
+          >
+            <div
+              className="xp-window w-full max-w-[96vw] lg:max-w-[90vw] max-h-[95vh] flex flex-col overflow-hidden"
+              onClick={(e) => e.stopPropagation()}
+            >
+              {/* Titlebar */}
+              <div className="xp-titlebar px-4 py-2.5">
+                <div className="flex items-center gap-3 min-w-0">
+                  <span className="px-2.5 py-0.5 bg-[#e5ff00] text-[#111111] border border-[#111111] font-mono text-[11px] font-bold">
+                    {lightboxIndex + 1} / {images.length}
+                  </span>
+                  <span className="font-display text-xs sm:text-sm font-bold truncate">
+                    {label} — IMG_0{lightboxIndex + 1}.JPG
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setLightboxIndex(null)}
+                  className="xp-win-ctrl xp-win-ctrl-close w-7 h-7 flex items-center justify-center cursor-pointer"
+                  aria-label="Close fullscreen view"
+                >
+                  <X size={15} strokeWidth={3} />
+                </button>
+              </div>
+
+              {/* Expanded Image Viewport + Left/Right Prev/Next Buttons */}
+              <div className="relative bg-[#0e0620] halftone-dots flex-1 flex items-center justify-center p-3 sm:p-6 min-h-[72vh] max-h-[88vh]">
+                <button
+                  type="button"
+                  onClick={() => stepLightbox(-1)}
+                  className="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 z-20 w-12 h-12 sm:w-14 sm:h-14 flex items-center justify-center rounded-md bg-[#faf7ee] hover:bg-[#e5ff00] text-[#111111] border-[3px] border-[#111111] shadow-[4px_4px_0_#111] cursor-pointer transition-all hover:scale-105"
+                  aria-label="Previous fullscreen image"
+                >
+                  <ChevronLeft size={28} strokeWidth={2.8} />
+                </button>
+
+                <img
+                  src={images[lightboxIndex].src}
+                  alt={images[lightboxIndex].alt}
+                  className="max-h-[82vh] max-w-[92%] w-auto object-contain border-[3px] border-[#111111] shadow-[8px_8px_0_#111] bg-[#160a2e]"
+                />
+
+                <button
+                  type="button"
+                  onClick={() => stepLightbox(1)}
+                  className="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 z-20 w-12 h-12 sm:w-14 sm:h-14 flex items-center justify-center rounded-md bg-[#e5ff00] hover:bg-white text-[#111111] border-[3px] border-[#111111] shadow-[4px_4px_0_#111] cursor-pointer transition-all hover:scale-105"
+                  aria-label="Next fullscreen image"
+                >
+                  <ChevronRight size={28} strokeWidth={2.8} />
+                </button>
+              </div>
+            </div>
+          </div>,
+          document.body
+        )}
     </section>
   )
 }
