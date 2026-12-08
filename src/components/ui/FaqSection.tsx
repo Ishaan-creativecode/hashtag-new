@@ -96,7 +96,7 @@ export default function FaqSection(): JSX.Element {
             <div className="flex items-center gap-2.5 min-w-0">
               <span className="w-2.5 h-2.5 bg-[#e5ff00] border border-[#111111] inline-block flex-shrink-0" />
               <span className="font-mono text-xs sm:text-sm font-bold tracking-[0.12em] text-[#e5ff00] uppercase truncate">
-                HASHTAG_INTEL.FAQ — SOCIETY GUIDE
+                HASHTAG FAQ&apos;s
               </span>
             </div>
 
@@ -108,9 +108,6 @@ export default function FaqSection(): JSX.Element {
               >
                 {allExpanded ? 'COLLAPSE ALL' : 'EXPAND ALL'}
               </button>
-              <span className="hidden sm:inline-block font-mono text-[11px] font-bold text-[#e5ff00] tracking-wider uppercase px-2">
-                {FAQS.length} ENTRIES
-              </span>
               <button
                 type="button"
                 onClick={() => setMinimized((m) => !m)}

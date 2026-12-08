@@ -17,6 +17,7 @@ import Blogs from './pages/Blogs'
 import Alumni from './pages/Alumni'
 import EventDetail from './pages/EventDetail'
 import BlogDetail from './pages/BlogDetail'
+import EventMoments from './pages/EventMoments'
 
 const INITIAL_PATH = typeof window !== 'undefined' ? window.location.pathname : '/'
 const IS_HOME_LANDING = INITIAL_PATH === '/' || INITIAL_PATH === ''
@@ -44,6 +45,7 @@ function AnimatedRoutes(): JSX.Element {
           <Route path="/team" element={<Team />} />
           <Route path="/blogs" element={<Blogs />} />
           <Route path="/alumni" element={<Alumni />} />
+          <Route path="/event-moments" element={<EventMoments />} />
           <Route path="/events/:id" element={<EventDetail />} />
           <Route path="/blogs/:id" element={<BlogDetail />} />
         </Routes>

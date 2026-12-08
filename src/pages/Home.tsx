@@ -7,7 +7,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import MagneticButton from '../components/ui/MagneticButton'
 import RetroXPHero from '../components/visuals/RetroXPHero'
 import InteractiveCard3D from '../components/ui/InteractiveCard3D'
-import { STATS, MARQUEE_EVENTS } from '../constants/data'
+import { STATS, MARQUEE_EVENTS, EVENT_MOMENTS } from '../constants/data'
 import HorizontalGallery from '../components/ui/HorizontalGallery'
 import FaqSection from '../components/ui/FaqSection'
 
@@ -352,15 +352,9 @@ export default function Home(): JSX.Element {
       <RevealSection revealed={revealed} delay={0.15}>
         <HorizontalGallery
           label="Event Moments"
-          images={[
-            { src: '/images/Events/photos/img1.png', alt: 'Event Moment 1' },
-            { src: '/images/Events/photos/img2.png', alt: 'Event Moment 2' },
-            { src: '/images/Events/photos/img3.png', alt: 'Event Moment 3' },
-            { src: '/images/Events/photos/img4.png', alt: 'Event Moment 4' },
-            { src: '/images/Events/photos/img5.png', alt: 'Event Moment 5' },
-            { src: '/images/Events/photos/img6.png', alt: 'Event Moment 6' },
-            { src: '/images/Events/photos/img7.png', alt: 'Event Moment 7' },
-          ]}
+          images={EVENT_MOMENTS}
+          viewAllTo="/event-moments"
+          viewAllLabel="View All Moments"
         />
       </RevealSection>
 

@@ -27,7 +27,15 @@ const VALUES = [
   },
 ]
 
-const SPONSORS = [
+interface Sponsor {
+  name: string
+  image: string
+  darkBg?: boolean
+  bgClass?: string
+  imgClassName?: string
+}
+
+const SPONSORS: Sponsor[] = [
   { name: "Microsoft Azure", image: "/images/Sponsors/Microsoft Azure.png" },
   { name: "AZD", image: "/images/Sponsors/AZD.png" },
   { name: "Reskilll", image: "/images/Sponsors/Reskill.png" },
@@ -45,6 +53,16 @@ const SPONSORS = [
   { name: "Meraj's Creatives", image: "/images/Sponsors/meraj's creatives.png" },
   { name: "Navras Jemtec", image: "/images/Sponsors/NAVRAS LOGO (Original).png" },
   { name: ".xyz Domain Registry", image: "/images/Sponsors/xyz-logo-color.png" },
+  { name: "MLH", image: "/images/Sponsors/mlh-logo-color.png" },
+  { name: "Nerds Room", image: "/images/Sponsors/Nerds_Room_logo.jpeg" },
+  { name: "HackCulture", image: "/images/Sponsors/HackCulture.png", darkBg: true },
+  { name: "Logitech", image: "/images/Sponsors/Logitech_print_white_L.png", darkBg: true },
+  { name: "Builder Base", image: "/images/Sponsors/Builder_Base.png" },
+  { name: "Influx Studio", image: "/images/Sponsors/Influx_Studio.png", imgClassName: "scale-[1.45]" },
+  { name: "SheKunj Edu", image: "/images/Sponsors/shekunj-edu.png", darkBg: true, imgClassName: "scale-[1.35]" },
+  { name: "Jumbl", image: "/images/Sponsors/Jumbl_logo.jpeg", darkBg: true, bgClass: "bg-[#141414]" },
+  { name: "n8n", image: "/images/Sponsors/n8n_pink+white_logo.png", darkBg: true },
+  { name: "ASI:one", image: "/images/Sponsors/ASI_ONE.jpg" },
 ]
 
 function AboutValuesSection() {
@@ -257,11 +275,17 @@ export default function About(): JSX.Element {
                   </span>
                   <span className="w-2 h-2 bg-white border border-[#111111] flex-shrink-0" />
                 </div>
-                <div className="h-28 md:h-32 p-4 bg-white flex items-center justify-center">
+                <div
+                  className={`h-28 md:h-32 p-4 flex items-center justify-center overflow-hidden ${
+                    sponsor.bgClass ?? (sponsor.darkBg ? 'bg-[#120826]' : 'bg-white')
+                  }`}
+                >
                   <img
                     src={sponsor.image}
                     alt={sponsor.name}
-                    className="max-h-16 md:max-h-20 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+                    className={`max-h-16 md:max-h-20 w-auto object-contain transition-transform duration-300 group-hover:scale-105 ${
+                      sponsor.imgClassName ?? ''
+                    }`}
                   />
                 </div>
               </motion.div>

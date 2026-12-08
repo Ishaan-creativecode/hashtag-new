@@ -78,6 +78,7 @@ export default function Footer(): JSX.Element {
                 { label: 'Home', to: '/' },
                 { label: 'About Us', to: '/about' },
                 { label: 'Events', to: '/events' },
+                { label: 'Event Moments', to: '/event-moments' },
                 { label: 'Team', to: '/team' },
                 { label: 'Blogs', to: '/blogs' },
                 { label: 'Alumni', to: '/alumni' },

@@ -185,15 +185,15 @@ export default function BlogDetail(): JSX.Element {
                 </div>
               )}
 
-              {blog.id === 'codetrek-and-relay-coding-recap' && (
+              {blog.id === 'codetrek-recap' && (
                 <div className="space-y-8">
                   <p>
-                    <strong>CodeTrek &amp; Relay Coding</strong> tested more than raw syntax speed —
-                    teammates had to read each other&apos;s logic mid-problem, hand off cleanly under
-                    strict countdowns, and debug edge cases without breaking stride.
+                    <strong>CodeTrek</strong> tested more than raw syntax speed —
+                    teammates had to read each other&apos;s logic under
+                    strict countdowns and debug edge cases without breaking stride.
                   </p>
                   <div className="p-6 bg-[#a3e635] border-2 border-[#111111] shadow-pixel font-display font-bold text-xl text-[#111111]">
-                    "Readable variable names stop being optional when your partner inherits your terminal after 5 minutes."
+                    "Readable variable names stop being optional when your teammate reviews your terminal under a live countdown."
                   </div>
                   <p>
                     From beginner-friendly warmups to knockout algorithmic rounds, the arena proved

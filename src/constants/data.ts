@@ -516,17 +516,6 @@ export const EVENTS: Event[] = [
     gradientTo: '#ac89ff',
   },
   {
-    id: 'relay-coding',
-    title: 'Relay Coding',
-    description:
-      'CodeTrek 25 challenged participants with relay-style coding rounds. Teams collaborated to solve timed problems, balancing speed, clarity, and accuracy under event pressure.',
-    tag: 'Coding',
-    status: 'past',
-    poster: '/images/Events/posters/relay-coding.jpg',
-    gradientFrom: '#00fc40',
-    gradientTo: '#ac89ff',
-  },
-  {
     id: 'codetrek',
     title: 'CodeTrek',
     description:
@@ -587,9 +576,9 @@ export const BLOGS: Blog[] = [
     coverImage: '/images/Blogs/welcome-to-hashtag.png',
   },
   {
-    id: 'codetrek-and-relay-coding-recap',
-    title: 'CodeTrek & Relay Coding: Speed Meets Logic',
-    excerpt: 'Passing the keyboard mid-problem teaches cleaner code faster than any textbook. Recapping our loudest, sharpest campus coding sprints.',
+    id: 'codetrek-recap',
+    title: 'CodeTrek: Speed Meets Logic',
+    excerpt: 'Timed algorithmic rounds push teams to write cleaner code faster than any textbook. Recapping our loudest, sharpest campus coding sprints.',
     tag: 'Engineering',
     readTime: '5 min read',
     accent: '#a3e635',
@@ -624,9 +613,9 @@ export const BLOGS: Blog[] = [
 
 // ── Stats ──────────────────────────────────────────────────────
 export const STATS: Stat[] = [
-  { value: 24, suffix: '', label: 'Members' },
-  { value: 5, suffix: '+', label: 'Events' },
-  { value: 10, suffix: '+', label: 'Industry Partners' },
+  { value: 25, suffix: '', label: 'Members' },
+  { value: 9, suffix: '+', label: 'Events' },
+  { value: 15, suffix: '+', label: 'Industry Partners' },
 ]
 
 // ── Timeline Milestones ────────────────────────────────────────
@@ -648,7 +637,7 @@ export const MILESTONES: Milestone[] = [
   {
     year: '2024',
     title: 'CodeTrek & Brand Brawl',
-    description: 'Expanded into technical arenas — timed coding relays, UI/UX brand battles, and creative dev competitions.',
+    description: 'Expanded into technical arenas — timed coding sprints, UI/UX brand battles, and creative dev competitions.',
     image: '/images/Events/posters/codetrek.jpg',
     badge: 'CHAPTER 03 · TECH ARENA',
   },
@@ -675,9 +664,29 @@ export const MARQUEE_EVENTS: string[] = [
   'IdeaUtsav',
   'CodeTrek',
   'Cryptic Hunt',
-  'Relay Coding',
   'Hack Battle',
   'Treasure Hunt',
+]
+
+// ── Event Moments Gallery ─────────────────────────────────────
+export interface EventMomentImage {
+  src: string
+  alt: string
+}
+
+export const EVENT_MOMENTS: EventMomentImage[] = [
+  { src: '/images/Events/photos/img8.jpeg', alt: 'Event Moment' },
+  { src: '/images/Events/photos/img10.jpeg', alt: 'Event Moment' },
+  { src: '/images/Events/photos/img9.jpeg', alt: 'Event Moment' },
+  { src: '/images/Events/photos/img11.jpeg', alt: 'Event Moment' },
+  { src: '/images/Events/photos/img12.jpeg', alt: 'Event Moment' },
+  { src: '/images/Events/photos/img3.png', alt: 'Event Moment' },
+  { src: '/images/Events/photos/img1.png', alt: 'Event Moment' },
+  { src: '/images/Events/photos/img5.png', alt: 'Event Moment' },
+  { src: '/images/Events/photos/img2.png', alt: 'Event Moment' },
+  { src: '/images/Events/photos/img7.png', alt: 'Event Moment' },
+  { src: '/images/Events/photos/img4.png', alt: 'Event Moment' },
+  { src: '/images/Events/photos/img6.png', alt: 'Event Moment' },
 ]
 
 // ── Departments ────────────────────────────────────────────────
