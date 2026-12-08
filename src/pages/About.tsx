@@ -4,7 +4,7 @@ import { ChevronLeft, ChevronRight } from 'lucide-react'
 import FlipCard from '../components/ui/FlipCard'
 import { MILESTONES, ABOUT_CONTENT, JIMS_RELATION } from '../constants/data'
 
-const CHAPTER_ACCENTS = ['#e5ff00', '#ff2e93', '#06b6d4', '#c084fc', '#a3e635']
+const CHAPTER_ACCENTS = ['#e5ff00', '#ff2e93', '#06b6d4', '#c084fc', '#a3e635', '#38bdf8']
 
 const VALUES = [
   {
@@ -306,7 +306,7 @@ export default function About(): JSX.Element {
               Our <span className="text-[#e5ff00]">Journey</span>
             </h2>
             <p className="text-text-muted mt-3 max-w-2xl mx-auto font-body text-sm sm:text-base">
-              Trace the Hashtag timeline from our 2019 spark to pitching live at Microsoft Noida.
+              Trace the Hashtag timeline from our 2019 spark to Hacktivate 2.0 in 2026.
             </p>
           </div>
 
@@ -463,28 +463,28 @@ export default function About(): JSX.Element {
 
           {/* ── Wavy Flowchart Cards with Continuous Flowstrip (Dark Palette, Years Only) ── */}
           <div className="relative py-4">
-            {/* Wavy SVG Flowstrip weaving across all 5 milestone cards on desktop */}
+            {/* Wavy SVG Flowstrip weaving across all 6 milestone cards on desktop */}
             <svg
               className="hidden lg:block absolute inset-x-0 top-1/2 -translate-y-1/2 w-full h-36 pointer-events-none z-0 overflow-visible"
               viewBox="0 0 1200 140"
               preserveAspectRatio="none"
             >
               <path
-                d="M 40 50 C 160 15, 220 105, 340 95 C 460 85, 500 25, 620 45 C 740 65, 780 115, 900 90 C 1020 65, 1080 35, 1160 55"
+                d="M 60 50 C 160 15, 220 105, 300 95 C 380 85, 420 25, 500 45 C 580 65, 620 115, 700 95 C 780 75, 820 25, 900 45 C 980 65, 1040 105, 1140 90"
                 fill="none"
                 stroke="#111111"
                 strokeWidth="12"
                 strokeLinecap="round"
               />
               <path
-                d="M 40 50 C 160 15, 220 105, 340 95 C 460 85, 500 25, 620 45 C 740 65, 780 115, 900 90 C 1020 65, 1080 35, 1160 55"
+                d="M 60 50 C 160 15, 220 105, 300 95 C 380 85, 420 25, 500 45 C 580 65, 620 115, 700 95 C 780 75, 820 25, 900 45 C 980 65, 1040 105, 1140 90"
                 fill="none"
                 stroke="#e5ff00"
                 strokeWidth="5"
                 strokeLinecap="round"
               />
               <path
-                d="M 40 50 C 160 15, 220 105, 340 95 C 460 85, 500 25, 620 45 C 740 65, 780 115, 900 90 C 1020 65, 1080 35, 1160 55"
+                d="M 60 50 C 160 15, 220 105, 300 95 C 380 85, 420 25, 500 45 C 580 65, 620 115, 700 95 C 780 75, 820 25, 900 45 C 980 65, 1040 105, 1140 90"
                 fill="none"
                 stroke="#ff2e93"
                 strokeWidth="2.5"
@@ -493,7 +493,7 @@ export default function About(): JSX.Element {
               />
             </svg>
 
-            <div className="relative z-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6 items-start">
+            <div className="relative z-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-4 xl:gap-5 items-start">
               {MILESTONES.map((m, idx) => {
                 const isSelected = idx === activeStep
                 const accent = CHAPTER_ACCENTS[idx % CHAPTER_ACCENTS.length]

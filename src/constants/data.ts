@@ -658,6 +658,13 @@ export const MILESTONES: Milestone[] = [
     image: '/images/Events/posters/troubleshoot.jpg',
     badge: 'CHAPTER 05 · INDUSTRY',
   },
+  {
+    year: '2026',
+    title: 'Hacktivate 2.0',
+    description: 'Hosted our flagship 36-hour offline hackathon at JIMS Greater Noida — uniting builders across India with ₹15L+ in prizes and industry partners.',
+    image: '/images/Events/posters/poster.png',
+    badge: 'CHAPTER 06 · FLAGSHIP',
+  },
 ]
 
 // ── Marquee Events (for scrolling banner) ─────────────────────
