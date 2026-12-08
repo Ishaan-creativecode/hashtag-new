@@ -3,6 +3,116 @@ import AlumniCard3D from '../components/ui/AlumniCard3D'
 
 const ALUMNI = [
   {
+    name: 'Anwesha Sen',
+    role: 'President',
+    photo: '/images/Alumni/Anwesha.png',
+    accent: '#e5ff00',
+    social: {
+      github: 'https://github.com/anwesha1367',
+      linkedin: 'https://www.linkedin.com/in/anwesha-sen-97170227b',
+      instagram: 'https://www.instagram.com/anwesha_sen9405',
+    },
+  },
+  {
+    name: 'M. Abdullah Meraj',
+    role: 'Vice-President',
+    photo: '/images/Alumni/Abdullah.png',
+    accent: '#a3e635',
+    social: {
+      github: 'https://github.com/mohdabdullahmeraj',
+      linkedin: 'https://www.linkedin.com/in/mohdabdullahmeraj/',
+      instagram: 'https://www.instagram.com/mohdabdullahmeraj/',
+    },
+  },
+  {
+    name: 'Priyal Jain',
+    role: 'Secretary',
+    photo: '/images/Alumni/Priyal.png',
+    accent: '#c084fc',
+    social: {
+      github: 'https://github.com/pihu404',
+      linkedin: 'https://www.linkedin.com/in/priyal-jain-92863b282',
+      instagram: 'https://www.instagram.com/priyal2936',
+    },
+  },
+  {
+    name: 'Vanshika S.',
+    role: 'Treasurer',
+    photo: '/images/Alumni/Vanshika.png',
+    accent: '#ff2e93',
+    social: {
+      github: 'https://github.com/Vanshika-Srivastava79',
+      linkedin: 'https://www.linkedin.com/in/vanshikasrivastava79',
+      instagram: 'https://www.instagram.com/vannssszzz/',
+    },
+  },
+  {
+    name: 'Ayush Kumar S.',
+    role: 'Technical Head',
+    photo: '/images/Alumni/Ayush_Kumar.png',
+    accent: '#06b6d4',
+    social: {
+      github: 'https://github.com/ayushkumarsingh14',
+      linkedin: 'https://www.linkedin.com/in/ayush-kumar-singh-7ba5862ba',
+      instagram: 'https://www.instagram.com/ayush.feb14/',
+    },
+  },
+  {
+    name: 'Ankit Choudhary',
+    role: 'Technical Co-Head',
+    photo: '/images/Alumni/Ankit.png',
+    accent: '#e5ff00',
+    social: {
+      github: 'https://github.com/ankit77003',
+      linkedin: 'https://www.linkedin.com/in/ankit-choudhary-978a11266/',
+      instagram: 'https://www.instagram.com/ankitchoudhary4141/',
+    },
+  },
+  {
+    name: 'Akshat Jain',
+    role: 'Management Co-Head',
+    photo: '/images/Alumni/Akshat_Jain.png',
+    accent: '#c084fc',
+    social: {
+      github: 'https://github.com/Akshatjain2411',
+      linkedin: 'https://www.linkedin.com/in/Akshatjain',
+      instagram: 'https://www.instagram.com/akshatjain2411',
+    },
+  },
+  {
+    name: 'Shreya Sai',
+    role: 'Content Head',
+    photo: '/images/Alumni/Shreya.png',
+    accent: '#ff2e93',
+    social: {
+      github: 'https://github.com/sst2105',
+      linkedin: 'https://www.linkedin.com/in/shreya-sai-thanikella/',
+      instagram: 'https://www.instagram.com/l_.shreya._l',
+    },
+  },
+  {
+    name: 'Pratyush Patwal',
+    role: 'Social Media Head',
+    photo: '/images/Alumni/Pratyush.png',
+    accent: '#06b6d4',
+    social: {
+      github: 'https://github.com/pratyush1279',
+      linkedin: 'https://www.linkedin.com/in/pratyush-patwal-198144333',
+      instagram: 'https://www.instagram.com/ohhpratyush',
+    },
+  },
+  {
+    name: 'Ayush Parashar',
+    role: 'Social Media Co-Head',
+    photo: '/images/Alumni/Ayush_Parashar.png',
+    accent: '#a3e635',
+    social: {
+      github: 'https://github.com/ayushparashar91',
+      linkedin: 'https://www.linkedin.com/in/ayush-parashar-49a596213',
+      instagram: 'https://www.instagram.com/ayushparashar19',
+    },
+  },
+  {
     name: 'Asmit Kumar Roy',
     role: 'President',
     photo: '/images/Alumni/Asmit.png',

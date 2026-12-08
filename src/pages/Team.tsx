@@ -4,18 +4,19 @@ import { TEAM } from '../constants/data'
 import TeamCard3D, { TeamMember } from '../components/ui/TeamCard3D'
 
 const DEPT_ACCENTS: Record<string, string> = {
-  Leadership:     '#e5ff00',
-  Technical:      '#06b6d4',
-  Graphics:       '#c084fc',
-  Management:     '#ff2e93',
-  Content:        '#facc15',
-  'Social Media': '#a3e635',
-  Member:         '#e5ff00',
+  Leadership:         '#e5ff00',
+  Technical:          '#06b6d4',
+  Graphics:           '#c084fc',
+  Management:         '#ff2e93',
+  Content:            '#facc15',
+  'Social Media':     '#a3e635',
+  'Public Relations': '#38bdf8',
+  Member:             '#e5ff00',
 }
 
 const CORE_ACCENTS = ['#e5ff00', '#ff2e93', '#06b6d4', '#c084fc']
 
-const WING_ORDER = ['Technical', 'Graphics', 'Management', 'Content', 'Social Media']
+const WING_ORDER = ['Technical', 'Graphics', 'Management', 'Content', 'Social Media', 'Public Relations']
 
 function useResponsiveLayout() {
   const [bp, setBp] = useState<'mobile' | 'tablet' | 'desktop'>('desktop')
